@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Builder — SiteForge AI</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="builder">
+
+  <div class="builder-topbar">
+    <div class="left">
+      <button class="back-btn" onclick="window.location.href='/'">←</button>
+      <div class="project-title">
+        <span id="projectName">Loading…</span>
+        <span class="ver">v1</span>
+      </div>
+    </div>
+    <div class="right">
+      <button class="tbtn" id="codeBtn">&lt;/&gt; Code</button>
+      <button class="tbtn" id="previewBtn">↗ Open Preview</button>
+      <button class="tbtn primary" id="exportBtn">⬇ Export</button>
+    </div>
+  </div>
+
+  <div class="builder-body">
+    <div class="chat-panel">
+      <div class="chat-tabs">
+        <div class="chat-tab active">Chat</div>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Ask for a change..." />
+        <button class="send-btn" id="chatSendBtn" style="width:38px;height:38px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="preview-panel">
+      <div class="building-card" id="buildingCard" style="display:none;">
+        <h3 id="buildingTitle">AI Agent is Building…</h3>
+        <div class="sub" id="buildingSub">Talking to Gemini and writing your site</div>
+        <div class="progress-label"><span>PROGRESS</span><span>...</span></div>
+        <div class="progress-track"><div class="progress-fill"></div></div>
+      </div>
+
+      <div class="error-card" id="errorCard" style="display:none;"></div>
+
+      <div class="preview-frame-wrap" id="previewWrap">
+        <iframe id="previewFrame" sandbox="allow-scripts allow-forms allow-popups allow-modals"></iframe>
+      </div>
+
+      <div class="code-view" id="codeView">
+        <pre id="codeContent"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/builder.js"></script>
+</body>
+</html>
